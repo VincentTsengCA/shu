@@ -1,0 +1,10 @@
+# base.shu
+
+func print(args... {string, int, float, bool} = "") >> void:
+    loop args as arg {string, int, float, bool}:
+        $> arg
+    
+    $> "\n"
+
+func get_class(object {any}) >> class:
+    return $object

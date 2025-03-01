@@ -1,0 +1,36 @@
+# test.shu
+
+helloString { string } = "Hello"
+name { string } = "Vincent"
+exclaimationMark { string } = "!"
+
+eggsAmount { int } = 25
+areExpired { bool } = false
+
+$> helloString + " " + name, exclaimationMark + "\n"
+$> helloString, " World", exclaimationMark + "\n"
+
+$> "Eggs: ", eggsAmount, " | Are Expired?: ", areExpired + "\n"
+
+eggsAmount++
+areExpired++
+
+$> "Eggs: ", eggsAmount, " | Are Expired?: ", areExpired + "\n"
+
+
+# String type will be used in this case since it fits the value perfectly
+intOrString { int, string } = "Hi"
+
+# int type will be used in this case since it's higher on the types list and neither type fits the value perfectly
+intOrString2 { int, string } = true
+
+# bool type will be used in this case since it fits the value perfectly
+intOrBoolOrString { int, bool, string } = true
+
+$> intOrString + "\n" # outputs "Hi"
+$> intOrString2 + "\n" # outputs 1
+$> intOrBoolOrString + "\n" # outputs true
+
+intOrBoolOrString--
+
+$> intOrBoolOrString + "\n" # outputs false

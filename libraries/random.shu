@@ -1,0 +1,10 @@
+# random.shu
+
+func rand_int(from {int} = 0, to {int} = 10) >> int:
+    return $? from, to
+
+func rand_float(from {float} = 0.0, to {float} = 1.0) >> float:
+    return $? from, to
+
+func rand_bool() >> bool:
+    return bool(rand_int(0, 1))

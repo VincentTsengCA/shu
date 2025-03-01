@@ -1,0 +1,44 @@
+# egg.shu
+
+import base # import -> no need for "base::"
+include random # include -> needs "random::"
+
+eggs {int} = 99
+str {string} = "Hello"
+boolOrInt {bool, int} = true
+# arr {Array {string}} = ["eggs ", "are ", "good."]
+
+$> str + " ", "World!\n"
+
+if eggs == 99:
+    print(str)
+
+eggs = random::rand_int()
+
+# loop eggs as e:
+    # print(e)
+
+# loop eggs as e {int}:
+    # $> e
+    # $> "\n"
+
+# loop 100 by 2 as num {int} = 50:
+    # print(num)
+
+# loop arr as arrValue {string}:
+    # $> arrValue
+
+rename loop as l
+
+l 5:
+    print("egg")
+
+
+class Egg:
+    func init() >> void:
+        pass
+
+    func printEgg() >> void:
+        $> "egg"
+
+# egg {Egg} = new(Egg())
