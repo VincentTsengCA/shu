@@ -8,24 +8,40 @@
 
 // class Variable //
 Variable::Variable() {}
-Variable::Variable(std::string n, std::vector<Type*> t, std::variant<int, float, const char*, long long> v) : name(n), types(t), value(v) {}
+Variable::Variable(std::string n, std::vector<Type*> t) : name(n), types(t) {}
+Variable::Variable(std::string n, std::vector<Type*> t, int v) : Variable(n, t) { setValue(v); }
+Variable::Variable(std::string n, std::vector<Type*> t, float v) : Variable(n, t) { setValue(v); }
+Variable::Variable(std::string n, std::vector<Type*> t, const char* v) : Variable(n, t) { setValue(v); }
+Variable::Variable(std::string n, std::vector<Type*> t, long long v) : Variable(n, t) { setValue(v); }
 
 Variable::~Variable() { setValue(NULL); }
 
 void Variable::setName(std::string n) { name = n; }
 void Variable::setTypes(std::vector<Type*> t) { types = t; }
-void Variable::setValue(std::variant<int, float, const char*, long long> v) {
-    if (value.index() == 2) {
-        delete std::get<const char*>(value);
+void Variable::setValue() {
+    if (currentType -> getDefaultType() == CONSTANT_VALUES::defaultStringType) {
+        delete value.stringValue;
     }
-
-    value = v;
 }
+
+void Variable::setValue(int v) { setValue(); value.intValue = v; setNull(false); }
+void Variable::setValue(float v) { setValue(); value.floatValue = v; setNull(false); }
+void Variable::setValue(const char* v) { setValue(); value.stringValue = v; setNull(false); }
+void Variable::setValue(long long v) { setValue(); value.nullValue = v; setNull(true); }
+
+void Variable::setNull(bool b) { isNullValue = b; }
 
 std::string Variable::getName() { return name; }
 std::vector<Type*> Variable::getTypes() { return types; }
 Type* Variable::getCurrentType() { return currentType; }
-std::variant<int, float, const char*, long long> Variable::getValue() { return value; }
+
+int Variable::getIntValue() { return value.intValue; }
+float Variable::getFloatValue() { return value.floatValue; }
+const char* Variable::getStringValue() { return value.stringValue; }
+long long Variable::getNullValue() { return value.nullValue; }
+
+bool Variable::isTemp() { return name.empty(); }
+bool Variable::isNull() { return isNullValue; }
 
 void Variable::run(std::vector<std::string> line, int indexFound, std::vector<int>& invalidWordIndexes) {
     name = line.at(indexFound - 1);

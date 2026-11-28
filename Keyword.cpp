@@ -162,41 +162,32 @@ void SpecialKeyword::run(std::vector<std::string> line, int indexFound, std::vec
 
                 if (findVariable(line.at(i)) != nullptr) {
                     Variable* variable = findVariable(line.at(i));
+                    std::string defaultType = variable -> getCurrentType() -> getDefaultType();
 
-                    switch (variable -> getValue().index()) {
-                        case CONSTANT_VALUES::VARIANT_INT:
-                            if (variable -> getCurrentType() -> getDefaultType() == CONSTANT_VALUES::defaultIntegerType) {
-                                std::cout << std::get<int>(variable -> getValue());
-                            }
+                    // std::cout << CONSTANT_VALUES::nullString; // TODO: put this somewhere for null values
 
-                            else if (variable -> getCurrentType() -> getDefaultType() == CONSTANT_VALUES::defaultBooleanType) {
-                                bool variableValue = std::get<int>(variable -> getValue());
+                    if (defaultType == CONSTANT_VALUES::defaultIntegerType) {
+                        std::cout << variable -> getIntValue();
+                    }
 
-                                if (variableValue == Boolean::FALSE) {
-                                    std::cout << CONSTANT_VALUES::falseString;
-                                }
+                    else if (defaultType == CONSTANT_VALUES::defaultBooleanType) {
+                        bool variableValue = variable -> getIntValue();
 
-                                else {
-                                    std::cout << CONSTANT_VALUES::trueString;
-                                }
-                            }
+                        if (variableValue == Boolean::FALSE) {
+                            std::cout << CONSTANT_VALUES::falseString;
+                        }
 
-                            break;
-                        
-                        case CONSTANT_VALUES::VARIANT_FLOAT:
-                            
-                            break;
-                        
-                        case CONSTANT_VALUES::VARIANT_CHAR_PTR:
-                            std::cout << std::get<const char*>(variable -> getValue());
-                            break;
-                        
-                        case CONSTANT_VALUES::VARIANT_NULL:
-                            std::cout << CONSTANT_VALUES::nullString;
-                            break;
-                        
-                        default:
-                            break;
+                        else {
+                            std::cout << CONSTANT_VALUES::trueString;
+                        }
+                    }
+
+                    else if (defaultType == CONSTANT_VALUES::defaultFloatType) {
+
+                    }
+
+                    else if (defaultType == CONSTANT_VALUES::defaultStringType) {
+                        std::cout << variable -> getStringValue();
                     }
 
                     nextWordMustBeSeparator = true;
@@ -212,8 +203,17 @@ void SpecialKeyword::run(std::vector<std::string> line, int indexFound, std::vec
         else if (specialKeywordMode == "?") {
             bool nextWordMustBeSeparator = false;
             
-            std::variant<int, float, long long> from = NULL;
-            std::variant<int, float, long long> to = NULL;
+            Variable from = Variable("", {
+                findType(CONSTANT_VALUES::defaultIntegerType),
+                findType(CONSTANT_VALUES::defaultBooleanType),
+                findType(CONSTANT_VALUES::defaultFloatType)
+            }, NULL);
+            
+            Variable from = Variable("", {
+                findType(CONSTANT_VALUES::defaultIntegerType),
+                findType(CONSTANT_VALUES::defaultBooleanType),
+                findType(CONSTANT_VALUES::defaultFloatType)
+            }, NULL);
             
             for (int i = indexFound + 2; i < line.size(); i++) {
                 invalidWordIndexes.at(i) = CONSTANT_VALUES::VALID;

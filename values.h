@@ -10,7 +10,6 @@
 #include <fstream>
 #include <string>
 #include <algorithm>
-#include <variant>
 #include <cstring>
 
 class Variable;
@@ -31,6 +30,7 @@ namespace CONSTANT_VALUES {
 
     const std::string defaultIntegerType = "int";
     const std::string defaultBooleanType = "bool";
+    const std::string defaultFloatType = "float";
     const std::string defaultStringType = "string";
     
     const std::string falseString = "false";

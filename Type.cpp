@@ -117,7 +117,7 @@ std::pair<std::variant<int, float, const char*, long long>, int> String::getVali
 // Global Methods //
 Type* findType(std::string word) {
     for (Type* type : TYPES) {
-        if (type -> getType() == word) {
+        if (type -> getType() == word || type -> getDefaultType() == word) {
             return type;
         }
     }
