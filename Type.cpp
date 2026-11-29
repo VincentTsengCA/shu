@@ -19,7 +19,7 @@ Integer::Integer() : Type(CONSTANT_VALUES::defaultIntegerType) {}
 
 std::string Integer::getDefaultType() { return CONSTANT_VALUES::defaultIntegerType; }
 
-std::pair<std::variant<int, float, const char*, long long>, int> Integer::getValidValue(std::vector<std::string> value) {
+ReturnPairValueInt Integer::getValidValue(std::vector<std::string> value) {
     if (value.size() == 1) {
         std::string valueToCheck = value.at(0);
         bool isValidInteger = true;
@@ -47,7 +47,7 @@ std::pair<std::variant<int, float, const char*, long long>, int> Integer::getVal
         }
     }
 
-    return {NULL, CONSTANT_VALUES::INVALID};
+    return {nullptr, CONSTANT_VALUES::INVALID};
 }
 
 
@@ -56,7 +56,7 @@ Boolean::Boolean() : Type(CONSTANT_VALUES::defaultBooleanType) {}
 
 std::string Boolean::getDefaultType() { return CONSTANT_VALUES::defaultBooleanType; }
 
-std::pair<std::variant<int, float, const char*, long long>, int> Boolean::getValidValue(std::vector<std::string> value) {
+ReturnPairValueInt Boolean::getValidValue(std::vector<std::string> value) {
     if (value.size() == 1) {
         std::string valueToCheck = value.at(0);
         bool isValidInteger = true;
@@ -90,7 +90,7 @@ std::pair<std::variant<int, float, const char*, long long>, int> Boolean::getVal
         }
     }
 
-    return {NULL, CONSTANT_VALUES::INVALID};
+    return {nullptr, CONSTANT_VALUES::INVALID};
 }
 
 
@@ -99,7 +99,7 @@ String::String() : Type(CONSTANT_VALUES::defaultStringType) {}
 
 std::string String::getDefaultType() { return CONSTANT_VALUES::defaultStringType; }
 
-std::pair<std::variant<int, float, const char*, long long>, int> String::getValidValue(std::vector<std::string> value) {
+ReturnPairValueInt String::getValidValue(std::vector<std::string> value) {
     if (value.size() == 1) {
         std::string valueToCheck = value.at(0);
         
@@ -110,7 +110,7 @@ std::pair<std::variant<int, float, const char*, long long>, int> String::getVali
         }
     }
 
-    return {NULL, CONSTANT_VALUES::INVALID};
+    return {nullptr, CONSTANT_VALUES::INVALID};
 }
 
 

@@ -207,13 +207,13 @@ void SpecialKeyword::run(std::vector<std::string> line, int indexFound, std::vec
                 findType(CONSTANT_VALUES::defaultIntegerType),
                 findType(CONSTANT_VALUES::defaultBooleanType),
                 findType(CONSTANT_VALUES::defaultFloatType)
-            }, NULL);
+            }, nullptr);
             
-            Variable from = Variable("", {
+            Variable to = Variable("", {
                 findType(CONSTANT_VALUES::defaultIntegerType),
                 findType(CONSTANT_VALUES::defaultBooleanType),
                 findType(CONSTANT_VALUES::defaultFloatType)
-            }, NULL);
+            }, nullptr);
             
             for (int i = indexFound + 2; i < line.size(); i++) {
                 invalidWordIndexes.at(i) = CONSTANT_VALUES::VALID;
@@ -229,26 +229,19 @@ void SpecialKeyword::run(std::vector<std::string> line, int indexFound, std::vec
 
                 if (findVariable(line.at(i)) != nullptr) {
                     Variable* variable = findVariable(line.at(i));
+                    std::string type = variable -> getCurrentType() -> getDefaultType();
 
-                    switch (variable -> getValue().index()) {
-                        case CONSTANT_VALUES::VARIANT_INT:
-                            if (from.index() == 2) {
-                                from = std::get<int>(variable -> getValue());
-                            }
-
-                            else {
-                                to = std::get<int>(variable -> getValue());
-                            }
-
-                            break;
+                    if (type == CONSTANT_VALUES::defaultIntegerType) {
                         
-                        case CONSTANT_VALUES::VARIANT_FLOAT:
+                    }
 
-                            break;
+                    else if (type == CONSTANT_VALUES::defaultFloatType) {
                         
-                        default:
-                            invalidWordIndexes.at(i) = CONSTANT_VALUES::INVALID;
-                            break;
+                    }
+                    
+                    else {
+                        invalidWordIndexes.at(i) = CONSTANT_VALUES::INVALID;
+                        break;
                     }
 
                     nextWordMustBeSeparator = true;
@@ -259,7 +252,7 @@ void SpecialKeyword::run(std::vector<std::string> line, int indexFound, std::vec
                 }
             }
 
-            rand() % std::get<int>(from) + std::get<int>(to); ////////returns this
+            rand() % from.getIntValue() + to.getIntValue();
         }
 
         else {

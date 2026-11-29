@@ -1,5 +1,8 @@
+# Makefile #
+# Shu Programming Lanaguage By Vincent Tseng #
+
 CXX = g++
-TARGET = shu
+TARGET = bin/shu
 SRC = shu.cpp
 
 .PHONY: all

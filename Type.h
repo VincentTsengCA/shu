@@ -4,8 +4,7 @@
 #ifndef TYPE_H
 #define TYPE_H
 
-#include "Keyword.h"
-#include "Error.cpp"
+#include "Value.h"
 #include "values.h"
 
 class Type {
@@ -20,7 +19,7 @@ class Type {
         std::string getType();
         
         virtual std::string getDefaultType() = 0;
-        virtual std::pair<std::variant<int, float, const char*, long long>, int> getValidValue(std::vector<std::string> value) = 0;
+        virtual ReturnPairValueInt getValidValue(std::vector<std::string> value) = 0;
 };
 
 class Integer : public Type {
@@ -28,7 +27,7 @@ class Integer : public Type {
         Integer();
 
         std::string getDefaultType() override;
-        std::pair<std::variant<int, float, const char*, long long>, int> getValidValue(std::vector<std::string> value) override;
+        ReturnPairValueInt getValidValue(std::vector<std::string> value) override;
 };
 
 class Boolean : public Type {
@@ -36,7 +35,7 @@ class Boolean : public Type {
         Boolean();
 
         std::string getDefaultType() override;
-        std::pair<std::variant<int, float, const char*, long long>, int> getValidValue(std::vector<std::string> value) override;
+        ReturnPairValueInt getValidValue(std::vector<std::string> value) override;
 
         enum MODE {
             FALSE = 0,
@@ -49,7 +48,7 @@ class String : public Type {
         String();
 
         std::string getDefaultType() override;
-        std::pair<std::variant<int, float, const char*, long long>, int> getValidValue(std::vector<std::string> value) override;
+        ReturnPairValueInt getValidValue(std::vector<std::string> value) override;
 };
 
 

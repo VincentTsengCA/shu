@@ -42,13 +42,6 @@ namespace CONSTANT_VALUES {
         INVALID = 1,
         UNKNOWN = 2
     };
-
-    enum variantIndexes {
-        VARIANT_INT = 0,
-        VARIANT_FLOAT = 1,
-        VARIANT_CHAR_PTR = 2,
-        VARIANT_NULL = 3
-    };
 }
 
 std::string getLineString(std::vector<std::string> line);

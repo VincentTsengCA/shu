@@ -5,6 +5,7 @@
 #define VARIABLE
 
 #include "Variable.h"
+#include "Value.h"
 
 // class Variable //
 Variable::Variable() {}
@@ -12,9 +13,9 @@ Variable::Variable(std::string n, std::vector<Type*> t) : name(n), types(t) {}
 Variable::Variable(std::string n, std::vector<Type*> t, int v) : Variable(n, t) { setValue(v); }
 Variable::Variable(std::string n, std::vector<Type*> t, float v) : Variable(n, t) { setValue(v); }
 Variable::Variable(std::string n, std::vector<Type*> t, const char* v) : Variable(n, t) { setValue(v); }
-Variable::Variable(std::string n, std::vector<Type*> t, long long v) : Variable(n, t) { setValue(v); }
+Variable::Variable(std::string n, std::vector<Type*> t, std::nullptr_t v) : Variable(n, t) { setValue(v); }
 
-Variable::~Variable() { setValue(NULL); }
+Variable::~Variable() { setNull(true); }
 
 void Variable::setName(std::string n) { name = n; }
 void Variable::setTypes(std::vector<Type*> t) { types = t; }
@@ -27,7 +28,7 @@ void Variable::setValue() {
 void Variable::setValue(int v) { setValue(); value.intValue = v; setNull(false); }
 void Variable::setValue(float v) { setValue(); value.floatValue = v; setNull(false); }
 void Variable::setValue(const char* v) { setValue(); value.stringValue = v; setNull(false); }
-void Variable::setValue(long long v) { setValue(); value.nullValue = v; setNull(true); }
+void Variable::setValue(std::nullptr_t v) { setValue(); value.nullValue = v; setNull(true); }
 
 void Variable::setNull(bool b) { isNullValue = b; }
 
@@ -38,7 +39,7 @@ Type* Variable::getCurrentType() { return currentType; }
 int Variable::getIntValue() { return value.intValue; }
 float Variable::getFloatValue() { return value.floatValue; }
 const char* Variable::getStringValue() { return value.stringValue; }
-long long Variable::getNullValue() { return value.nullValue; }
+std::nullptr_t Variable::getNullValue() { return value.nullValue; }
 
 bool Variable::isTemp() { return name.empty(); }
 bool Variable::isNull() { return isNullValue; }
@@ -84,7 +85,7 @@ void Variable::run(std::vector<std::string> line, int indexFound, std::vector<in
             
             for (int i = types.size() - 1; i > -1; i--) {
                 Type* type = types.at(i);
-                std::pair<std::variant<int, float, const char*, long long>, int> validValue = type -> getValidValue(valueLine);
+                std::pair<Value, int> validValue = type -> getValidValue(valueLine);
 
                 if (validValue.second == CONSTANT_VALUES::VALID) {
                     value = validValue.first;
@@ -114,7 +115,7 @@ void Variable::runAction(std::vector<std::string> line, int indexFound, std::vec
         
         if (line.at(indexFound + 1) == "++") {
             if (currentType -> getDefaultType() == CONSTANT_VALUES::defaultIntegerType) {
-                value = std::get<int>(value) + 1;
+                value = value.intValue + 1;
             }
 
             else if (currentType -> getDefaultType() == CONSTANT_VALUES::defaultBooleanType) {
@@ -128,7 +129,7 @@ void Variable::runAction(std::vector<std::string> line, int indexFound, std::vec
 
         else if (line.at(indexFound + 1) == "--") {
             if (currentType -> getDefaultType() == CONSTANT_VALUES::defaultIntegerType) {
-                value = std::get<int>(value) - 1;
+                value = value.intValue - 1;
             }
 
             else if (currentType -> getDefaultType() == CONSTANT_VALUES::defaultBooleanType) {

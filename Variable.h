@@ -6,6 +6,7 @@
 
 #include "Type.h"
 #include "Error.cpp"
+#include "Value.h"
 #include "values.h"
 
 class Variable {
@@ -14,15 +15,7 @@ class Variable {
         std::vector<Type*> types;
         Type* currentType = nullptr;
         
-        union Value {
-            int intValue;
-            float floatValue;
-            const char* stringValue;
-            long long nullValue;
-
-            Value() : nullValue(NULL) {}
-            ~Value() {}
-        } value;
+        Value value;
 
         bool isNullValue = true;
 
@@ -32,7 +25,7 @@ class Variable {
         Variable(std::string n, std::vector<Type*> t, int v);
         Variable(std::string n, std::vector<Type*> t, float v);
         Variable(std::string n, std::vector<Type*> t, const char* v);
-        Variable(std::string n, std::vector<Type*> t, long long v);
+        Variable(std::string n, std::vector<Type*> t, std::nullptr_t v);
 
         ~Variable();
 
@@ -42,7 +35,7 @@ class Variable {
         void setValue(int v);
         void setValue(float v);
         void setValue(const char* v);
-        void setValue(long long v);
+        void setValue(std::nullptr_t v);
         void setNull(bool b);
         
         std::string getName();
@@ -51,7 +44,7 @@ class Variable {
         int getIntValue();
         float getFloatValue();
         const char* getStringValue();
-        long long getNullValue();
+        std::nullptr_t getNullValue();
 
         bool isTemp();
         bool isNull();
