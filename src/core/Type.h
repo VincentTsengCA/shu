@@ -4,8 +4,8 @@
 #ifndef TYPE_H
 #define TYPE_H
 
-#include "Value.h"
-#include "values.h"
+#include "runtime/Value.h"
+#include "core/globals.h"
 
 class Type {
     protected:

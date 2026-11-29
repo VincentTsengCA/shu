@@ -2,12 +2,13 @@
 # Shu Programming Lanaguage By Vincent Tseng #
 
 CXX = g++
+CXXFLAGS = -Isrc
 TARGET = bin/shu
-SRC = shu.cpp
+SRC = src/shu.cpp
 
 .PHONY: all
 
 all: $(TARGET)
 
 $(TARGET): $(SRC)
-	$(CXX) $(SRC) -o $(TARGET)
+	$(CXX) $(CXXFLAGS) $(SRC) -o $(TARGET)

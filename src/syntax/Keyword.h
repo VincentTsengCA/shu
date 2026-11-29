@@ -4,9 +4,9 @@
 #ifndef KEYWORD_H
 #define KEYWORD_H
 
-#include "Type.h"
-#include "Error.cpp"
-#include "values.h"
+#include "core/Type.h"
+#include "core/Error.cpp"
+#include "core/globals.h"
 
 class Keyword {
     protected:

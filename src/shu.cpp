@@ -1,10 +1,10 @@
 // shu.cpp //
 // Shu Programming Lanaguage By Vincent Tseng //
 
-#include "Keyword.cpp"
-#include "Type.cpp"
-#include "Variable.cpp"
-#include "values.cpp"
+#include "syntax/Keyword.cpp"
+#include "core/Type.cpp"
+#include "runtime/Variable.cpp"
+#include "core/globals.cpp"
 
 class Compiler {
     private:

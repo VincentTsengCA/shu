@@ -1,10 +1,10 @@
-// values.cpp //
+// globals.cpp //
 // Shu Programming Lanaguage By Vincent Tseng //
 
-#ifndef VALUES
-#define VALUES
+#ifndef GLOBALS
+#define GLOBALS
 
-#include "values.h"
+#include "core/globals.h"
 
 void RUNTIME_VALUES::RESET_VALUES() {
     currentFilename = "";

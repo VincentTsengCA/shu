@@ -4,8 +4,8 @@
 #ifndef VARIABLE
 #define VARIABLE
 
-#include "Variable.h"
-#include "Value.h"
+#include "runtime/Variable.h"
+#include "runtime/Value.h"
 
 // class Variable //
 Variable::Variable() {}

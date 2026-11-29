@@ -4,8 +4,8 @@
 #ifndef KEYWORD
 #define KEYWORD
 
-#include "Keyword.h"
-#include "Variable.h"
+#include "syntax/Keyword.h"
+#include "runtime/Variable.h"
 
 // class Keyword //
 void Keyword::setType(std::string t) { *type = t; }

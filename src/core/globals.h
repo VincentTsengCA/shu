@@ -1,8 +1,8 @@
-// values.h //
+// globals.h //
 // Shu Programming Lanaguage By Vincent Tseng //
 
-#ifndef VALUES_H
-#define VALUES_H
+#ifndef GLOBALS_H
+#define GLOBALS_H
 
 #include <iostream>
 #include <vector>

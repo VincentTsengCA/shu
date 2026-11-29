@@ -4,7 +4,7 @@
 #ifndef TYPE
 #define TYPE
 
-#include "Type.h"
+#include "core/Type.h"
 
 // class Type //
 Type::Type() {}

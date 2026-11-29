@@ -4,7 +4,7 @@
 #ifndef ERROR
 #define ERROR
 
-#include "values.h"
+#include "core/globals.h"
 
 class Error {
     protected:

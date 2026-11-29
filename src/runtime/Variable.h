@@ -4,10 +4,10 @@
 #ifndef VARIABLE_H
 #define VARIABLE_H
 
-#include "Type.h"
-#include "Error.cpp"
-#include "Value.h"
-#include "values.h"
+#include "core/Type.h"
+#include "core/Error.cpp"
+#include "runtime/Value.h"
+#include "core/globals.h"
 
 class Variable {
     protected:
