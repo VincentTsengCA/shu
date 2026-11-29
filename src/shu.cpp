@@ -10,7 +10,7 @@ class Compiler {
     private:
         std::vector<std::vector<std::string>> lines = {};
         std::vector<std::string> actualLines = {};
-        std::string librariesPath = "/libraries";
+        std::string librariesPath = "/lib";
     
     public:
         Compiler() {
