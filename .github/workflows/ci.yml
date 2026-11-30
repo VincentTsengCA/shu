@@ -1,0 +1,27 @@
+# ci.yml #
+# Shu Programming Lanaguage By Vincent Tseng #
+
+name: Shu CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
+
+jobs:
+    build-and-test:
+        runs-on: ${{matrix.os}}
+        strategy:
+            fail-fast: false
+            matrix:
+                os: [ubuntu-latest, macos-latest, windows-latest]
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+            - name: Check g++ version
+              run: g++ --version
+            
+            - name: Compile with make
+              run: make
