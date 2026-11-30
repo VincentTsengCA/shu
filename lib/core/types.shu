@@ -1,0 +1,4 @@
+# types.shu
+
+func get_type(object {any}) >> type:
+    return $object

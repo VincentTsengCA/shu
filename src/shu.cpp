@@ -10,11 +10,12 @@ class Compiler {
     private:
         std::vector<std::vector<std::string>> lines = {};
         std::vector<std::string> actualLines = {};
-        std::string librariesPath = "/lib";
+        std::filesystem::path binPath = std::filesystem::canonical("/proc/self/exe");
+        std::filesystem::path libPath = binPath.parent_path().parent_path() / "lib" / "shu";
     
     public:
         Compiler() {
-            std::ifstream configFile(".shu_config");
+            std::ifstream configFile(".shuconfig");
 
             if (!configFile.fail()) {
                 std::string line = "";
@@ -49,14 +50,19 @@ class Compiler {
                             inStringMode = character;
                         }
 
+                        // comment token
+                        else if (character == '#') {
+                            break;
+                        }
+
                         else {
                             settingLine.back() += character;
                         }
                     }
 
                     if (settingLine.size() == 3) {
-                        if (settingLine.at(0) == "LIBRARIES_PATH" && settingLine.at(1) == "=") {
-                            librariesPath = settingLine.at(2);
+                        if (settingLine.at(0) == "LIB_PATH" && settingLine.at(1) == "=") {
+                            libPath = settingLine.at(2);
                         }
                     }
                 }
